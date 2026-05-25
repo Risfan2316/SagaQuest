@@ -1,0 +1,149 @@
+.arena-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.score-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--primary);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.question-card {
+  text-align: center;
+}
+
+.question-text {
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-btn {
+  padding: 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  font-family: var(--font-body);
+}
+
+.option-btn.idle:hover {
+  border-color: var(--primary);
+  background-color: var(--glow-primary);
+  transform: scale(1.02);
+}
+
+.option-btn.correct {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: white;
+  animation: pulseGlow 1s ease-out;
+}
+
+.option-btn.wrong {
+  background-color: var(--error);
+  border-color: var(--error);
+  color: white;
+}
+
+.option-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.smart-hint-card {
+  display: flex;
+  gap: 1rem;
+  background-color: rgba(236, 72, 153, 0.1);
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  align-items: flex-start;
+}
+
+.hint-icon {
+  font-size: 1.5rem;
+}
+
+.hint-content h4 {
+  color: var(--secondary);
+  margin-bottom: 0.25rem;
+}
+
+.hint-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.action-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* Zen Mode Tweaks */
+.zen-active .smart-hint-card {
+  background-color: transparent;
+  border-color: var(--border-color);
+}
+.zen-active .hint-content h4 {
+  color: var(--text-primary);
+}
+
+.result-card {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.score-display {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: var(--primary);
+  margin: 1rem 0 2rem;
+}

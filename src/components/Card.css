@@ -1,0 +1,9 @@
+.card {
+  padding: 2rem;
+  transition: var(--transition);
+}
+
+.card-glow:hover {
+  box-shadow: 0 10px 25px -5px var(--glow-primary), 0 8px 10px -6px var(--glow-primary);
+  transform: translateY(-5px);
+}
